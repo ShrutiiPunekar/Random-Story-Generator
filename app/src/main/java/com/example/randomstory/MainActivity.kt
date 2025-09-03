@@ -8,11 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    // TextViews for showing the story and moral
     private lateinit var storyView: TextView
     private lateinit var moralView: TextView
 
-    // Buttons for generating and sharing story
     private lateinit var btnGenerate: Button
     private lateinit var btnShare: Button
 
@@ -20,18 +18,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // linking UI with ids
         storyView = findViewById(R.id.storyText)
         moralView = findViewById(R.id.moralText)
         btnGenerate = findViewById(R.id.generateBtn)
         btnShare = findViewById(R.id.shareBtn)
 
-        // generate story button
         btnGenerate.setOnClickListener {
             makeRandomStory()
         }
 
-        // share story button
         btnShare.setOnClickListener {
             val finalStory = storyView.text.toString() + "\n" + moralView.text.toString()
             val intent = Intent(Intent.ACTION_SEND)
@@ -41,11 +36,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // function to create a new random story
     private fun makeRandomStory() {
         val characters = arrayOf(
-            "A wizard", "A robot", "A pirate", "A scientist",
-            "A talking cat", "An astronaut", "A time traveler", "A tiny dragon"
+            "A dog", "A robot", "A man", "A scientist",
+            "A cat", "An astronaut", "A time traveler", "A dragon"
         )
 
         val places = arrayOf(
@@ -70,11 +64,9 @@ class MainActivity : AppCompatActivity() {
             "Dreams grow when watered daily."
         )
 
-        // pick one random element from each
         val storyLine = "${characters.random()} ${places.random()} ${actions.random()}."
         val lesson = "Moral: ${morals.random()}"
 
-        // update UI
         storyView.text = storyLine
         moralView.text = lesson
     }
